@@ -125,6 +125,14 @@ VLM（能看图的模型）是可选的。不配置时，工具仍可完成基�
 
 VLM 配置支持 OpenAI 兼容 Chat Completions、OpenAI Responses、Anthropic Messages、Google Gemini、Azure OpenAI 和本地 Ollama；内置 OpenAI、Anthropic、Gemini、Azure、DeepSeek、通义千问、豆包 Ark、智谱 GLM、Kimi、OpenRouter、SiliconFlow、xAI、Mistral 等预设，也支持自定义 Base URL / 模型。配置保存在 `$DSH_HOME/rea-video/vlm.env`（权限 600），页面不回显密钥，`REA_VLM_*` 环境变量优先于文件。
 
+## 界面预览
+
+![拆解面板：上传参考视频并查看任务与环境状态](docs/assets/screenshots/breakdown.png)
+
+![复刻项目：按主题、时长、画幅和配方新建 AI 短视频](docs/assets/screenshots/projects.png)
+
+![配方库：18 个内置 Capsule Cinema 配方](docs/assets/screenshots/recipes.png)
+
 ## 网页面板
 
 启用插件后，左侧栏只有一个 **rea-video** 入口；顶部在 **拆解 / 复刻** 两种模式间切换。
