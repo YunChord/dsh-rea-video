@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">rea-video 视频工坊工作流</title>
+  <desc id="desc">从参考视频开始，经过 rea-video 逐镜头拆解、Capsule Cinema 复刻简报与生成，最后拼回时间线并验收。</desc>
+  <rect width="1200" height="360" rx="24" fill="#0B1220"/>
+  <rect x="1" y="1" width="1198" height="358" rx="23" stroke="#233554" stroke-width="2"/>
+  <g font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif">
+    <text x="56" y="74" fill="#F8FAFC" font-size="34" font-weight="700">rea-video 视频工坊</text>
+    <text x="56" y="108" fill="#94A3B8" font-size="18">在 DeepSeek Harness 里看懂一条视频，再做出一条同款。</text>
+
+    <g>
+      <rect x="56" y="148" width="244" height="118" rx="16" fill="#111C33" stroke="#2C456A" stroke-width="1.5"/>
+      <text x="78" y="184" fill="#60A5FA" font-size="14" font-weight="700">01 · INPUT</text>
+      <text x="78" y="218" fill="#F8FAFC" font-size="23" font-weight="600">参考视频</text>
+      <text x="78" y="246" fill="#94A3B8" font-size="15">上传一条视频</text>
+    </g>
+    <path d="M312 207H342" stroke="#64748B" stroke-width="2" stroke-linecap="round"/>
+    <path d="M336 201L343 207L336 213" stroke="#64748B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <g>
+      <rect x="354" y="148" width="244" height="118" rx="16" fill="#111C33" stroke="#2C456A" stroke-width="1.5"/>
+      <text x="376" y="184" fill="#60A5FA" font-size="14" font-weight="700">02 · BREAKDOWN</text>
+      <text x="376" y="218" fill="#F8FAFC" font-size="23" font-weight="600">rea-video 拆解</text>
+      <text x="376" y="246" fill="#94A3B8" font-size="15">分镜 · 证据 · 声音 · 包装</text>
+    </g>
+    <path d="M610 207H640" stroke="#64748B" stroke-width="2" stroke-linecap="round"/>
+    <path d="M634 201L641 207L634 213" stroke="#64748B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <g>
+      <rect x="652" y="148" width="244" height="118" rx="16" fill="#111C33" stroke="#2C456A" stroke-width="1.5"/>
+      <text x="674" y="184" fill="#FBBF24" font-size="14" font-weight="700">03 · REMAKE</text>
+      <text x="674" y="218" fill="#F8FAFC" font-size="23" font-weight="600">Capsule Cinema</text>
+      <text x="674" y="246" fill="#94A3B8" font-size="15">简报 → dry-run → 生成</text>
+    </g>
+    <path d="M908 207H938" stroke="#64748B" stroke-width="2" stroke-linecap="round"/>
+    <path d="M932 201L939 207L932 213" stroke="#64748B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <g>
+      <rect x="950" y="148" width="194" height="118" rx="16" fill="#111C33" stroke="#2C456A" stroke-width="1.5"/>
+      <text x="972" y="184" fill="#FBBF24" font-size="14" font-weight="700">04 · OUTPUT</text>
+      <text x="972" y="218" fill="#F8FAFC" font-size="23" font-weight="600">成片 + QA</text>
+      <text x="972" y="246" fill="#94A3B8" font-size="15">拼回 · 检查 · 迭代</text>
+    </g>
+
+    <text x="56" y="322" fill="#64748B" font-size="15">一个侧栏面板 · 两个会话 Skill · 18 个内置配方</text>
+  </g>
+</svg>

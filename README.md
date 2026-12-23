@@ -15,6 +15,8 @@
 
 `dsh-rea-video` 将两个上游项目以固定快照内置，再补上 DeepSeek Harness 需要的可视化工作台、会话 skill、任务队列、依赖安装、渠道配置和文件管理。**不需要另外克隆或手动配置上游仓库。**
 
+![rea-video 视频工坊工作流：参考视频 → rea-video 拆解 → Capsule Cinema 复刻 → 成片与 QA](docs/assets/workflow.svg)
+
 | 上游项目 | 它解决什么 | 在这个插件里 |
 | --- | --- | --- |
 | [rea-video](https://github.com/JuneYaooo/rea-video) | 看懂一条视频：逐镜头判断实拍 / AI / 3D / 代码渲染等制作方式，整理画面、声音、包装和真实素材，并给出复刻方案 | 左侧 **拆解** 面板、`rea-video` skill、内置 CLI 源码 |
