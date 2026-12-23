@@ -28,11 +28,9 @@
       "versions": [
         {
           "version": "0.3.0-rc.4",
-          "publishTimestamp": 1798005548,
+          "publishTimestamp": 1798009698,
           "source": {
-            "type": "git",
-            "url": "https://github.com/YunChord/dsh-rea-video",
-            "commit": "76d80ca36edd76def0254ed524adf6bef32b1511"
+            "type": "npm"
           },
           "engines": {
             "dsh": "^0.3.0-rc.4"

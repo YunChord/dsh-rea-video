@@ -8,6 +8,7 @@
 
 ![DeepSeek Harness plugin](https://img.shields.io/badge/DeepSeek%20Harness-plugin-2563EB)
 ![License](https://img.shields.io/badge/license-Apache%202.0-111827)
+[![npm version](https://img.shields.io/npm/v/dsh-rea-video.svg?label=npm)](https://www.npmjs.com/package/dsh-rea-video)
 
 [快速开始](#快速开始) · [功能](#功能) · [网页面板](#网页面板) · [配置与数据](#配置与数据) · [English](#english)
 
@@ -46,16 +47,16 @@
 
 ### 1. 安装并启用插件
 
-从 GitHub 直接安装（把 `web` 换成实际使用的 profile 名，例如 `desktop`）：
-
-```bash
-dsh plugin --profile web add github:YunChord/dsh-rea-video
-```
-
-npm 包发布后，也可以按包名安装：
+从 npm 安装（把 `web` 换成实际使用的 profile 名，例如 `desktop`）：
 
 ```bash
 dsh plugin --profile web add dsh-rea-video
+```
+
+也可以直接从 GitHub 安装：
+
+```bash
+dsh plugin --profile web add github:YunChord/dsh-rea-video
 ```
 
 也可以由 agent 使用 `plugin_manager` 的 `install_bundle` 安装；在 DSH 的 **插件（Plugins）** 页面添加插件时，填入本项目目录的绝对路径。
@@ -302,16 +303,16 @@ Both `rea-video` and `capsule-cinema` skills are registered for sessions, so the
 
 **Quick start**
 
-Install from GitHub (use the profile you actually run, e.g. `desktop`):
-
-```sh
-dsh plugin --profile web add github:YunChord/dsh-rea-video
-```
-
-After the npm release:
+Install from npm (use the profile you actually run, e.g. `desktop`):
 
 ```sh
 dsh plugin --profile web add dsh-rea-video
+```
+
+Or install directly from GitHub:
+
+```sh
+dsh plugin --profile web add github:YunChord/dsh-rea-video
 ```
 
 You can also add this index in **Plugins → Discover → Add index source**:

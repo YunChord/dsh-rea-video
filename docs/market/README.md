@@ -8,11 +8,7 @@ Add this URL in **Plugins → Discover → Add index source**:
 https://raw.githubusercontent.com/YunChord/dsh-rea-video/main/docs/market/index.json
 ```
 
-The index currently points to a pinned Git commit so it can be installed before the npm release. After the npm package is published, update the version's `source` in `index.json` to:
-
-```json
-{ "type": "npm" }
-```
+The index points to the published npm package `dsh-rea-video@0.3.0-rc.4`.
 
 The plugin index is a third-party listing; it is not an official DeepSeek Harness store.
 
