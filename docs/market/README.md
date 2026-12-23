@@ -18,6 +18,8 @@ The plugin index is a third-party listing; it is not an official DeepSeek Harnes
 
 `icon-180.png` is a raster icon for community directories that require a PNG tile (for example awesome-dsh-plugin); the DSH index itself uses `icon.svg`.
 
+The repository-level `screenshots.json` points at `docs/assets/workflow.png`, a workflow overview image. Real interface screenshots can be added to the same list later.
+
 For an awesome-dsh-plugin submission, add a file named
 `data/plugins/YunChord__dsh-rea-video.yml` to that repository:
 
