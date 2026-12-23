@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "rea-video",
+    "description": "Reverse-engineer how a video was made, shot by shot. Adds a rea-video panel to the left Sidebar: upload a video, choose analysis options, run the bundled CLI, and read the verdict, shots, sound, packaging, moments, remake plan and every output file in the page; the full report opens in a new tab. The CLI source is bundled but Python packages are not installed automatically; the panel has an Install CLI action (needs ffmpeg and Python 3.10 or newer). The CLI's VLM is optional; enabling it or a paid remake tool sends footage to that provider, and the agent's frame review uses the session's model provider. Also bundles Capsule Cinema: switch the single rea-video Sidebar panel to Capsule Cinema mode to manage recipes, channels and its runtime, produce/rework/check AI short videos, and remake a rea-video breakdown from the Remake tab."
+  }
+}

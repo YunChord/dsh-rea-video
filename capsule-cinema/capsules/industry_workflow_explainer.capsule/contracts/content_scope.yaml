@@ -1,0 +1,42 @@
+schema_version: capsule.content_scope.v1
+series_fixed:
+- narrative_structure
+- editorial_voice
+- workflow_evidence_sequence
+- visual_skin
+- caption_style
+- semantic_motion_vocabulary
+- authoring_model
+- writing_reference_corpus
+episode_variable:
+- industry
+- role
+- task
+- materials
+- audience
+- tool_name
+- tool_capabilities
+- outcome
+- review_boundary
+- reuse_method
+- reference
+- script
+- avatar
+- voice
+- target_duration
+- topic
+- old_workflow
+- work_constraints
+- source_facts
+- approved_opening
+- evidence
+- delivery_stage
+- showcase_assets
+- title_display
+- approved_title
+forbidden_reusable_literals: []
+policies:
+  allow_series_fixed_defaults: true
+  forbid_episode_specific_defaults: true
+  active_recipe_examples_must_use_placeholders: true
+  current_run_input_may_reuse_literal: true

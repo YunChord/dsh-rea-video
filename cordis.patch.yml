@@ -1,0 +1,14 @@
+# Host row for the dsh-rea-video bundle.
+#
+# `cliPath` is optional. Leave it out to use the managed virtual environment
+# created by scripts/install_cli.sh, then any rea-video on PATH. Set it to an
+# absolute executable path to force a specific install.
+#
+# `capsulePythonPath` is optional. It overrides the Python 3.12+ interpreter
+# used to create the Capsule Cinema virtual environment under
+# $DSH_HOME/rea-video/capsule-venv. The runtime itself lives at
+# $DSH_HOME/rea-video/capsule-cinema and is installed from the plugin snapshot.
+- insert:
+    - id: rea-video
+      name: 'dsh-rea-video'
+      config: {}

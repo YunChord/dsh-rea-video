@@ -1,0 +1,226 @@
+{
+  "title": "只剩两扇门，你真的会选吗？",
+  "description": "先选，再把三种奖品位置逐一开门检验。主持人知道答案，总开未选中的空门，并且每次提供换门。",
+  "seed": 73,
+  "reference_analysis": {
+    "reference_url": "https://www.douyin.com/video/7691663869630121657",
+    "observed": [
+      "深色字幕科普；先让观众换门或不换门，再扩展门阵解释概率；包含历史信件叙事。",
+      "本模板抽取互动选择与穷举，舍去历史情节，改用实验台视觉。"
+    ],
+    "adaptation": "保留暗色舞台、观众先选、门阵推演；独立制作青绿实验舞台。用三种等可能位置的逐轮穷举代替历史信件段落，不使用参考视频音画素材。",
+    "version": "V2: 从静态图卡改为连续选择、揭晓和累计",
+    "limitations": [
+      "基于此前已观察的画面与公开页面特征，不声称逐帧重建原视频。",
+      "穷举是确定性逻辑图解，不是随机抽样或实测实验。"
+    ]
+  },
+  "sources": [
+    "https://www.stat.berkeley.edu/~stark/SticiGui/Text/montyHall.htm"
+  ],
+  "scenes": [
+    {
+      "kind": "probability_choice",
+      "duration": 7,
+      "heading": "剩下两扇门，你换不换？",
+      "eyebrow": "先给出答案，再看结局",
+      "data": {
+        "selected": 0,
+        "opened": 2,
+        "reveal_at": 1.4
+      },
+      "captions": [
+        {
+          "start": 0.0,
+          "end": 3.5,
+          "text": "你选了 1 号门，主持人打开一扇空门。"
+        },
+        {
+          "start": 3.5,
+          "end": 7.0,
+          "text": "别急着听解释：你坚持，还是换？"
+        }
+      ]
+    },
+    {
+      "kind": "probability_rules",
+      "duration": 8,
+      "heading": "先锁定主持人的规则",
+      "eyebrow": "规则一变，答案可能改变",
+      "data": {
+        "selected": 0,
+        "setup": "奖品等概率放在三扇门后",
+        "rules": [
+          "他知道奖品在哪",
+          "总开未选中的空门",
+          "每次都让你换门"
+        ]
+      },
+      "captions": [
+        {
+          "start": 0.0,
+          "end": 4.0,
+          "text": "奖品等概率放置，主持人知道答案。"
+        },
+        {
+          "start": 4.0,
+          "end": 8.0,
+          "text": "他总开未选中的空门，每次都让你换。"
+        }
+      ]
+    },
+    {
+      "kind": "probability_trials",
+      "duration": 21,
+      "heading": "把三种奖品位置，全部演一遍",
+      "eyebrow": "固定先选 1 号门 · 三种位置等可能",
+      "data": {
+        "selected": 0,
+        "prize_order": [
+          0,
+          1,
+          2
+        ]
+      },
+      "captions": [
+        {
+          "start": 0,
+          "end": 4.55,
+          "text": "假设奖品在 1 号门，主持人会怎么开？"
+        },
+        {
+          "start": 4.55,
+          "end": 7,
+          "text": "原来选对：坚持赢，换门输。"
+        },
+        {
+          "start": 7,
+          "end": 11.55,
+          "text": "假设奖品在 2 号门，主持人会怎么开？"
+        },
+        {
+          "start": 11.55,
+          "end": 14,
+          "text": "原来选错：坚持输，换门赢。"
+        },
+        {
+          "start": 14,
+          "end": 18.55,
+          "text": "假设奖品在 3 号门，主持人会怎么开？"
+        },
+        {
+          "start": 18.55,
+          "end": 21,
+          "text": "原来选错：坚持输，换门赢。"
+        }
+      ]
+    },
+    {
+      "kind": "probability_odds",
+      "duration": 9,
+      "heading": "换门，等于押“最初选错”",
+      "eyebrow": "理论概率 · 不是样本频率",
+      "data": {
+        "labels": [
+          "最初选对",
+          "最初选错"
+        ]
+      },
+      "captions": [
+        {
+          "start": 0.0,
+          "end": 3.0,
+          "text": "最初选对的机会只有三分之一。"
+        },
+        {
+          "start": 3.0,
+          "end": 6.0,
+          "text": "另外三分之二的情况，换门都会赢。"
+        },
+        {
+          "start": 6.0,
+          "end": 9.0,
+          "text": "所以总换门，获胜概率是三分之二。"
+        }
+      ]
+    },
+    {
+      "kind": "probability_boundary",
+      "duration": 7,
+      "heading": "如果主持人改了规则呢？",
+      "eyebrow": "别把一个条件结论，当成万能答案",
+      "data": {},
+      "captions": [
+        {
+          "start": 0.0,
+          "end": 3.5,
+          "text": "如果他随机开门，或只在某些时候让你换，"
+        },
+        {
+          "start": 3.5,
+          "end": 7.0,
+          "text": "就不能直接套用三分之二。"
+        }
+      ]
+    },
+    {
+      "kind": "probability_result",
+      "duration": 6,
+      "heading": "下次遇到“各一半”，先问一句",
+      "eyebrow": "直觉之后，再多走一步",
+      "data": {
+        "lines": [
+          "他排除了什么？",
+          "他依据什么排除？"
+        ],
+        "note": "两种结果，不代表两种结果等概率。"
+      },
+      "captions": [
+        {
+          "start": 0.0,
+          "end": 3.0,
+          "text": "影响概率的，不只是还剩几扇门。"
+        },
+        {
+          "start": 3.0,
+          "end": 6.0,
+          "text": "还有信息是怎么产生的。"
+        }
+      ]
+    }
+  ],
+  "copywriting_structure": {
+    "raw_topic": "三门问题",
+    "audience_pressure": "直觉各一半，与规则推演冲突",
+    "common_misread": "剩下两扇门就必然各一半",
+    "counterintuitive_thesis": "标准主持规则下，总换门获胜概率为2/3",
+    "viral_angle_candidates": [
+      "只剩两扇门，你真的会选吗？",
+      "主持人替你排除一扇门，你为什么还会选错？",
+      "把三种结局演完，你还会坚持吗？"
+    ],
+    "recommended_angle": "只剩两扇门，你真的会选吗？",
+    "selection_reason": "直接把观众置于选择现场，保留预测时间；不先讲术语或公布答案。",
+    "first_3_seconds": "展示最初选择1号门，主持人开3号空门；标题直接问换不换。",
+    "first_20_seconds": [
+      "0–7秒：开一扇空门，留出选择倒计时。",
+      "7–15秒：三条主持条件逐项亮起。",
+      "15–20秒：第一种奖品位置，开门、换门、揭晓开始。"
+    ],
+    "cover_text": "剩两扇门，你换不换？",
+    "title": "只剩两扇门，你真的会选吗？",
+    "script_outline": [
+      "观众先选",
+      "公布规则",
+      "三位置穷举",
+      "概率分组",
+      "改变规则的边界",
+      "检查直觉"
+    ],
+    "risk_notes": [
+      "2/3只适用于列明的主持规则与等概率初始放置。",
+      "不把单次输了或赢了当概率证据。",
+      "不存在随机模拟数据或真实实验人数。"
+    ]
+  }
+}

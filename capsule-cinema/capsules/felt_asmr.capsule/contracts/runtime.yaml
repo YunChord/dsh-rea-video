@@ -1,0 +1,43 @@
+roles:
+  image:
+    prefers:
+    - style_reference
+    - high_quality
+    requires: []
+    validated_with: exact_media_channels.ExactImageChannel
+  video:
+    prefers:
+    - cinematic
+    - high_quality
+    requires:
+    - image_to_video
+    - native_audio
+    validated_with: exact_media_channels.ExactVideoChannel
+output_contract:
+  bgm: external
+  clip_audio: native
+  on_frame_text: none
+  subtitle: none
+  voice: none
+video_elements:
+  fixed: {}
+  defaults:
+    aspect_ratio: '9:16'
+    target_duration: 36
+    target_duration_max: 180
+    bgm_volume: 0.04
+    subtitle_max_chars: 14
+    generated_scene_count_range:
+    - 6
+    - 8
+    final_micro_shot_count_range:
+    - 14
+    - 20
+    micro_shot_duration_seconds:
+      ideal:
+      - 1.4
+      - 2.4
+      max_unchanged_action: 3.0
+      min: 1.1
+  user_overridable: {}
+  forbidden: []

@@ -1,0 +1,15 @@
+# Python build artifacts created when installing the bundled CLI from source.
+python/build/
+python/*.egg-info/
+**/__pycache__/
+**/*.pyc
+.venv/
+
+# Local secrets.
+.env
+.env.*
+!.env.example
+
+# Node / editor / OS noise.
+node_modules/
+.DS_Store

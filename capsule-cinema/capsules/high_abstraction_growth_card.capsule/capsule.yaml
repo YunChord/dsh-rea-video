@@ -1,0 +1,98 @@
+schema_version: capsule.package.v1
+profile: video.okf.capsule.v1
+name: high_abstraction_growth_card
+display_name: 高抽象成长卡片
+version: 7
+status: active
+execution_mode: local_script
+category: douyin_card_explainer
+primary_workflow: high_abstraction_growth_card_explainer
+summary: 可复用的认知重构型长短视频胶囊：以自我投射强度与解释增量直接选题，用问题升级链推进论证；第一帧为可独立传播的冲突海报，原创红围巾小人沿红色因果路径在完整口播时长内持续变化。不复制参考账号身份、原文或素材。
+# capabilities 是对外匹配用的全量词汇表；production_capabilities 是其中的可执行子集，
+# 必须始终满足 production_capabilities ⊆ capabilities（由 scripts/capsule_consistency_lint.py 检查）。
+capabilities:
+- local_script
+- local_card_rendering
+- semantic_vector_metaphor
+- animated_card_reveal
+- semantic_beat_planning
+- multi_lane_copywriting
+- variable_card_count
+- variable_card_timing
+- retention_question_chain
+- explicit_keyword_emphasis
+- multi_form_card_layout
+- semantic_stage_animation
+- layered_vector_scene
+- persistent_character_anchor
+- scene_state_character_animation
+- designed_first_frame_hook
+- full_beat_semantic_motion
+- cross_card_blend
+- svg_asset_export
+- tts
+- tts_voiceover
+- segmented_beat_tts
+- measured_beat_audio_timing
+- spoken_visible_text_anchor
+- bgm
+- bgm_mix
+tags: &id001
+- douyin
+- growth
+- card-explainer
+when_to_use: *id001
+when_not_to_use:
+- 话题没有可观察的成年人现实场景
+- 找不到比常见解释更深且能被证明的机制
+- 用户需要医疗、法律、金融等专业结论而非一般认知内容
+- 用户要求复制参考账号原文、身份、画面、水印或声音
+read_order:
+  routing:
+  - index.md
+  - CARD.md
+  - contracts/input_schema.yaml
+  - contracts/content_scope.yaml
+  planning:
+  - contracts/input_schema.yaml
+  - contracts/content_scope.yaml
+  - contracts/production_contract.yaml
+  - recipes/structure.md
+  - recipes/copy.md
+  - recipes/visual.md
+  - recipes/audio.md
+  generation:
+  - contracts/runtime.yaml
+  - recipes/motion.md
+  - assets/index.yaml
+  qa:
+  - quality/rules.yaml
+  - quality/release_gates.yaml
+  learning:
+  - learning/promoted_lessons.yaml
+entrypoints:
+  preset: general_video
+  local_script: scripts/render_high_abstraction_growth_card.py
+format_family: high_abstraction_growth_card
+evidence_level: L3_production_capsule
+production_capabilities:
+- semantic_beat_planning
+- retention_question_chain
+- local_card_rendering
+- variable_card_timing
+- semantic_vector_metaphor
+- explicit_keyword_emphasis
+- multi_form_card_layout
+- semantic_stage_animation
+- layered_vector_scene
+- persistent_character_anchor
+- scene_state_character_animation
+- designed_first_frame_hook
+- full_beat_semantic_motion
+- cross_card_blend
+- tts_voiceover
+- segmented_beat_tts
+- measured_beat_audio_timing
+- spoken_visible_text_anchor
+- bgm_mix
+quality_gate_profile: high_abstraction_growth_card_release

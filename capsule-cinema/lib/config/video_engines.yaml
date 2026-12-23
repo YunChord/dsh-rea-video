@@ -1,0 +1,440 @@
+# Video engine catalog — single source of truth for engine keys, aliases, models
+# and provider limits. Read through lib/src/video_engines.py; tools must not
+# hard-code these numbers. Tool class ↔ engine binding lives in
+# tool_registry.yaml (runtime_engine).
+#
+# Seedance numbers follow the official Ark "创建视频生成任务" API reference
+# (https://ark.volcengine.com/region:cn-beijing/docs/create-video-generation-task-api),
+# checked 2026-11-15.
+engines:
+  seedance2.0:
+    name: Doubao Seedance 2.0 (Volcengine Ark official)
+    provider: volcengine_ark
+    default_model: doubao-seedance-2-0-260128
+    model_env: [ARK_SEEDANCE_MODEL, ARK_SEEDANCE20_MODEL]
+    aliases: [seedance-2.0, seedance20, seedance_2_0, seedance-2]
+    prompt_language: zh
+    status: approved
+    capabilities:
+      duration_range: [4, 15]
+      automatic_duration: -1
+      default_duration: 5
+      aspect_ratios: ["16:9", "4:3", "1:1", "3:4", "9:16", "21:9", "adaptive"]
+      resolutions: [480p, 720p, 1080p, 4k]
+      max_reference_images: 9
+      max_reference_videos: 3
+      max_reference_audios: 3
+      reference_video_seconds: [2, 15]
+      max_reference_video_total_seconds: 15
+      reference_audio_seconds: [2, 15]
+      max_reference_audio_total_seconds: 15
+      audio_only_reference: false
+      frame_modes_require_adaptive_ratio: false
+      default_max_wait_seconds: 900
+    features:
+      text_to_video: true
+      image_to_video: true
+      first_last_frame: true
+      multimodal_reference: true
+      native_audio: true
+      return_last_frame: true
+    best_for: [电商展示, 写实商品, 强动作, 短剧情]
+    strengths: [官方 Ark 任务接口, 中文提示词, 首尾帧, 多模态参考, 原生有声视频]
+    weaknesses: [账号需开通 Seedance 2.0, 不支持 seed 和 camera_fixed, 视频结果 URL 仅保留 24 小时]
+    cost_tier: high
+  seedance2.5:
+    name: Doubao Seedance 2.5 (Volcengine Ark official)
+    provider: volcengine_ark
+    default_model: doubao-seedance-2-5-260628
+    model_env: [ARK_SEEDANCE25_MODEL]
+    aliases: [seedance-2.5, seedance25, seedance_2_5]
+    prompt_language: zh
+    status: approved
+    capabilities:
+      duration_range: [4, 30]
+      automatic_duration: -1
+      default_duration: 5
+      aspect_ratios: ["16:9", "4:3", "1:1", "3:4", "9:16", "21:9", "adaptive"]
+      resolutions: [480p, 720p, 1080p, 4k]
+      max_reference_images: 30
+      max_reference_videos: 10
+      max_reference_audios: 10
+      reference_video_seconds: [2, 30]
+      max_reference_video_total_seconds: 30
+      reference_audio_seconds: [2, 30]
+      max_reference_audio_total_seconds: 30
+      audio_only_reference: true
+      # 2.5 first-frame / first-last-frame tasks only accept ratio=adaptive.
+      frame_modes_require_adaptive_ratio: true
+      default_max_wait_seconds: 1800
+    features:
+      text_to_video: true
+      image_to_video: true
+      first_last_frame: true
+      multimodal_reference: true
+      multi_shot: true
+      native_audio: true
+      return_last_frame: true
+    best_for: [参考原片改写, 一次多镜头, 长单元 30 秒, 电商展示]
+    strengths: [单次 30 秒, 30 图 10 视频 10 音频参考, 原生有声视频]
+    weaknesses: [账号需开通 Seedance 2.5, 参考视频只能传 URL 或 asset://, 1080p/4K 输出为 10-bit H.265]
+    cost_tier: high
+  # 即梦画布 CLI (dreamina-canvas). Login, credits and the canvas live in the
+  # CLI; the adapter shells out to it. Explicit-only: the user must select the
+  # engine (or set CAPSULE_CINEMA_DEFAULT_VIDEO_ENGINE), never a silent fallback.
+  jimeng-seedance2.5:
+    name: 即梦画布 Seedance 2.5 (dreamina-canvas CLI)
+    provider: jimeng_canvas
+    default_model: seedance_2.5
+    model_env: [JIMENG_CANVAS_SEEDANCE25_MODEL]
+    aliases: [jimeng-seedance-2.5, jimeng_seedance_2_5, seedance2.5-jimeng]
+    prompt_language: zh
+    status: approved
+    capabilities:
+      duration_range: [4, 30]
+      default_duration: 5
+      aspect_ratios: ["1:1", "3:4", "16:9", "4:3", "9:16", "21:9"]
+      resolutions: [480p, 720p, 1080p, 4k]
+      max_reference_images: 9
+      max_reference_videos: 3
+      max_reference_audios: 3
+      reference_video_seconds: [2, 15]
+      max_reference_video_total_seconds: 15
+      reference_audio_seconds: [2, 15]
+      max_reference_audio_total_seconds: 15
+      audio_only_reference: false
+      default_max_wait_seconds: 1800
+    features:
+      text_to_video: true
+      image_to_video: true
+      first_last_frame: true
+      multimodal_reference: true
+      multi_shot: true
+      native_audio: true
+      return_last_frame: false
+    best_for: [即梦账号内出片, 首尾帧, 多模态参考, 与 Seedream 共用画布]
+    strengths: [即梦画布 CLI, 浏览器登录, 参考素材上传到画布, 支持首尾帧与多模态参考]
+    weaknesses: [需本机安装并登录 dreamina-canvas, 生成需要积分上限确认, 结果按画布节点下载]
+    cost_tier: high
+  jimeng-seedance2.0:
+    name: 即梦画布 Seedance 2.0 (dreamina-canvas CLI)
+    provider: jimeng_canvas
+    default_model: seedance_2.0_vip
+    model_env: [JIMENG_CANVAS_SEEDANCE20_MODEL]
+    aliases: [jimeng-seedance-2.0, jimeng_seedance_2_0, seedance2.0-jimeng]
+    prompt_language: zh
+    status: approved
+    capabilities:
+      duration_range: [4, 15]
+      default_duration: 5
+      aspect_ratios: ["1:1", "3:4", "16:9", "4:3", "9:16", "21:9"]
+      resolutions: [480p, 720p, 1080p, 4k]
+      max_reference_images: 9
+      max_reference_videos: 3
+      max_reference_audios: 3
+      reference_video_seconds: [2, 15]
+      max_reference_video_total_seconds: 15
+      reference_audio_seconds: [2, 15]
+      max_reference_audio_total_seconds: 15
+      audio_only_reference: false
+      default_max_wait_seconds: 1800
+    features:
+      text_to_video: true
+      image_to_video: true
+      first_last_frame: true
+      multimodal_reference: true
+      multi_shot: true
+      native_audio: true
+      return_last_frame: false
+    best_for: [即梦账号内出片, 低成本短片, 首尾帧, 多模态参考]
+    strengths: [即梦画布 CLI, 浏览器登录, 参考素材上传到画布]
+    weaknesses: [需本机安装并登录 dreamina-canvas, 生成需要积分上限确认, 单次最长 15 秒]
+    cost_tier: high
+  minimax-h3:
+    name: MiniMax H3 / Hailuo-03 (official V2)
+    provider: minimax_official
+    default_model: MiniMax-H3
+    aliases: [minimax_h3, minimaxh3, MiniMax-H3, hailuo-03]
+    prompt_language: zh
+    status: approved
+    capabilities:
+      duration_range: [4, 15]
+      default_duration: 5
+      aspect_ratios: ["adaptive", "21:9", "16:9", "4:3", "1:1", "3:4", "9:16"]
+      resolutions: [2K]
+      max_reference_images: 9
+      max_reference_videos: 3
+      max_reference_audios: 3
+      default_max_wait_seconds: 900
+    features:
+      text_to_video: true
+      image_to_video: true
+      first_last_frame: true
+      multimodal_reference: true
+      native_audio: true
+      return_last_frame: false
+    best_for: [显式高分辨率, 2K直出, 首尾帧, 多模态参考, 电影感画面]
+    strengths: [官方 V2 任务接口, 2K直出, 多模态参考, 首尾帧]
+    weaknesses: [只支持2K不适合低成本预览, 文生视频必须指定具体画幅, 结果下载链接有时效]
+    cost_tier: high
+  # https://bach.art/docs (v1.2), checked 2026-12-17.
+  bach-1.0-pro:
+    name: Bach 1.0 Pro (bach.art official)
+    provider: bach_official
+    default_model: Bach-1.0-Pro
+    model_env: [BACH_VIDEO_MODEL]
+    aliases: [bach, bach-1.0, bach_1_0_pro]
+    prompt_language: zh
+    status: approved
+    capabilities:
+      # Text and frame modes; multimodal references accept 4-30 s.
+      duration_range: [5, 16]
+      default_duration: 5
+      aspect_ratios: ["4:3", "3:4", "16:9", "9:16", "21:9", "1:1", "auto"]
+      resolutions: [480p, 1080p, 4k]
+      max_reference_images: 9
+      max_reference_videos: 3
+      max_reference_audios: 3
+      reference_video_seconds: [2, 16]
+      max_reference_video_total_seconds: 16
+      reference_audio_seconds: [2, 16]
+      max_reference_audio_total_seconds: 16
+      audio_only_reference: false
+      default_max_wait_seconds: 1800
+    features:
+      text_to_video: true
+      image_to_video: true
+      first_last_frame: true
+      multimodal_reference: true
+      native_audio: true
+      return_last_frame: false
+    best_for: [480p 低价样片, 首尾帧, 多模态参考, 参考视频动作]
+    strengths: [480p/1080p/4K 三档按秒计费, 本地素材官方直传, 任务可续查]
+    weaknesses: [只有视频没有图片接口, 参考视频时长也计费, 首尾帧模式画幅跟随输入图]
+    cost_tier: high
+  openai-video:
+    name: OpenAI Sora (official Videos API)
+    provider: openai
+    default_model: sora-2
+    model_env: [OPENAI_VIDEO_MODEL]
+    aliases: [sora, sora-2, sora-2-pro]
+    prompt_language: en
+    status: approved
+    capabilities:
+      duration_range: [4, 12]
+      default_duration: 4
+      aspect_ratios: ["16:9", "9:16", "1:1"]
+      resolutions: [720p, 1080p]
+      default_max_wait_seconds: 1800
+    features:
+      text_to_video: true
+      image_to_video: true
+      first_last_frame: false
+      multimodal_reference: false
+      native_audio: true
+    best_for: [OpenAI 生态, 文生视频, 图片参考]
+    strengths: [官方 Videos API, 原生音频, 任务可续查]
+    weaknesses: [模型和时长选项由官方账户决定]
+    cost_tier: high
+  gemini-veo:
+    name: Google Veo (Gemini API)
+    provider: gemini
+    default_model: veo-3.1-fast-generate-001
+    model_env: [GEMINI_VIDEO_MODEL]
+    aliases: [veo, veo-3, veo-3.1, google-veo]
+    prompt_language: en
+    status: approved
+    capabilities:
+      duration_range: [4, 8]
+      default_duration: 8
+      aspect_ratios: ["16:9", "9:16"]
+      resolutions: [720p, 1080p]
+      default_max_wait_seconds: 1800
+    features:
+      text_to_video: true
+      image_to_video: true
+      first_last_frame: true
+      multimodal_reference: false
+      native_audio: true
+    best_for: [Google 生态, 电影感画面, 原生音频]
+    strengths: [官方 Gemini API, 首尾帧, 原生音频]
+    weaknesses: [模型可用性由 Google 账户决定]
+    cost_tier: high
+  kling:
+    name: 可灵 Kling
+    provider: kling
+    default_model: kling-3.0
+    model_env: [KLING_VIDEO_MODEL]
+    aliases: [kling-ai, kling-3.0, kling-3.0-turbo, kling-4.0, kuaishou-kling]
+    prompt_language: zh
+    status: approved
+    capabilities:
+      duration_range: [3, 15]
+      default_duration: 5
+      aspect_ratios: ["16:9", "9:16", "1:1"]
+      resolutions: [720p, 1080p]
+      default_max_wait_seconds: 1800
+    features:
+      text_to_video: true
+      image_to_video: true
+      first_last_frame: true
+      multimodal_reference: false
+      native_audio: false
+    best_for: [中文提示词, 写实人物, 首尾帧]
+    strengths: [官方任务接口, 中文支持, 首尾帧]
+    weaknesses: [不同模型分辨率与时长不同]
+    cost_tier: high
+  runway:
+    name: Runway Gen-4
+    provider: runway
+    default_model: gen4_turbo
+    model_env: [RUNWAY_VIDEO_MODEL]
+    aliases: [runwayml, gen4, gen4-turbo]
+    prompt_language: en
+    status: approved
+    capabilities:
+      duration_range: [5, 10]
+      default_duration: 5
+      aspect_ratios: ["16:9", "9:16", "1:1", "4:3", "3:4"]
+      resolutions: [720p, 1080p]
+      default_max_wait_seconds: 1800
+    features:
+      text_to_video: true
+      image_to_video: true
+      first_last_frame: false
+      multimodal_reference: false
+      native_audio: false
+    best_for: [英文提示词, 电影感, 镜头运动]
+    strengths: [官方任务接口, 图片到视频]
+    weaknesses: [时长和画幅随模型变化]
+    cost_tier: high
+  luma:
+    name: Luma Dream Machine
+    provider: luma
+    default_model: ray-2
+    model_env: [LUMA_VIDEO_MODEL]
+    aliases: [luma-ai, ray-2, dream-machine]
+    prompt_language: en
+    status: approved
+    capabilities:
+      duration_range: [5, 9]
+      default_duration: 5
+      aspect_ratios: ["16:9", "9:16", "1:1", "4:3", "3:4", "21:9"]
+      resolutions: [720p, 1080p]
+      default_max_wait_seconds: 1800
+    features:
+      text_to_video: true
+      image_to_video: true
+      first_last_frame: true
+      multimodal_reference: false
+      native_audio: false
+    best_for: [镜头运动, 首尾帧, 电影感]
+    strengths: [官方任务接口, 首尾帧]
+    weaknesses: [模型路线随时间更新]
+    cost_tier: high
+  vidu:
+    name: Vidu
+    provider: vidu
+    default_model: viduq2
+    model_env: [VIDU_VIDEO_MODEL]
+    aliases: [vidu-ai, viduq2]
+    prompt_language: zh
+    status: approved
+    capabilities:
+      duration_range: [4, 8]
+      default_duration: 4
+      aspect_ratios: ["16:9", "9:16", "1:1", "4:3", "3:4"]
+      resolutions: [720p, 1080p]
+      default_max_wait_seconds: 1800
+    features:
+      text_to_video: true
+      image_to_video: true
+      first_last_frame: true
+      multimodal_reference: false
+      native_audio: false
+    best_for: [中文提示词, 动漫风格, 首尾帧]
+    strengths: [官方任务接口, 中文支持]
+    weaknesses: [不同模型时长不同]
+    cost_tier: high
+  dashscope-video:
+    name: 阿里云百炼 万相 Wan
+    provider: dashscope
+    default_model: wan2.6-i2v
+    model_env: [DASHSCOPE_VIDEO_MODEL]
+    aliases: [wan, wan2.5, wan2.6, dashscope-wan]
+    prompt_language: zh
+    status: approved
+    capabilities:
+      duration_range: [3, 10]
+      default_duration: 5
+      aspect_ratios: ["16:9", "9:16", "1:1", "4:3", "3:4"]
+      resolutions: [480p, 720p, 1080p]
+      default_max_wait_seconds: 1800
+    features:
+      text_to_video: true
+      image_to_video: true
+      first_last_frame: true
+      multimodal_reference: false
+      native_audio: true
+    best_for: [中文提示词, 电商展示, 首尾帧]
+    strengths: [国内网络, 中文支持, 音画同步模型]
+    weaknesses: [模型参数随版本变化]
+    cost_tier: medium
+  fal-video:
+    name: fal.ai video models
+    provider: fal
+    default_model: fal-ai/veo3
+    model_env: [FAL_VIDEO_MODEL]
+    aliases: [fal, falai]
+    prompt_language: en
+    status: approved
+    capabilities:
+      duration_range: [4, 15]
+      default_duration: 5
+      aspect_ratios: ["16:9", "9:16", "1:1", "4:3", "3:4"]
+      resolutions: [720p, 1080p]
+      default_max_wait_seconds: 1800
+    features:
+      text_to_video: true
+      image_to_video: true
+      first_last_frame: true
+      multimodal_reference: false
+      native_audio: false
+    best_for: [聚合模型, 快速试用主流视频模型]
+    strengths: [一个平台覆盖多家视频模型, 队列任务接口]
+    weaknesses: [输入字段随模型 endpoint 变化]
+    cost_tier: high
+  replicate-video:
+    name: Replicate video models
+    provider: replicate
+    default_model: wan-video/wan-2.5-i2v-fast
+    model_env: [REPLICATE_VIDEO_MODEL]
+    aliases: [replicate, replicate-com]
+    prompt_language: en
+    status: approved
+    capabilities:
+      duration_range: [4, 15]
+      default_duration: 5
+      aspect_ratios: ["16:9", "9:16", "1:1", "4:3", "3:4"]
+      resolutions: [720p, 1080p]
+      default_max_wait_seconds: 1800
+    features:
+      text_to_video: true
+      image_to_video: true
+      first_last_frame: false
+      multimodal_reference: false
+      native_audio: false
+    best_for: [聚合模型, 开源视频模型]
+    strengths: [一个平台覆盖大量模型, 预测任务接口]
+    weaknesses: [输入字段随模型版本变化]
+    cost_tier: high
+selection_rules:
+  default: seedance2.0
+  high_resolution_explicit: minimax-h3
+  # Engines that capsules may pick automatically. seedance2.5 is explicit-only:
+  # callers (e.g. rea-video) must name it; it never appears as a silent fallback.
+  supported: [seedance2.0, minimax-h3, bach-1.0-pro, openai-video, gemini-veo, kling, runway, luma, vidu, dashscope-video, fal-video, replicate-video]
+  explicit_only: [seedance2.5, jimeng-seedance2.5, jimeng-seedance2.0]
+compatibility:
+  pure_image_to_video: [seedance2.0, minimax-h3, bach-1.0-pro, openai-video, gemini-veo, kling, runway, luma, vidu, dashscope-video, fal-video, replicate-video]
+  pure_text_to_video: [seedance2.0, minimax-h3, bach-1.0-pro, openai-video, gemini-veo, kling, runway, luma, vidu, dashscope-video, fal-video, replicate-video]

@@ -1,0 +1,1000 @@
+{
+  "version": 2,
+  "public_channel_policy": "official_only",
+  "env": [
+    {
+      "key": "PYTHON_BIN",
+      "category": "runtime",
+      "openclaw": true,
+      "secret": false,
+      "description": "Python executable."
+    },
+    {
+      "key": "DOTENV_PATH",
+      "category": "runtime",
+      "openclaw": true,
+      "secret": false,
+      "description": "Optional local .env path."
+    },
+    {
+      "key": "VIDEO_RESOURCES_PATH",
+      "category": "runtime",
+      "openclaw": true,
+      "secret": false,
+      "description": "Local media resource directory."
+    },
+    {
+      "key": "OPENCLAW_OUTPUT_DIR",
+      "category": "runtime",
+      "openclaw": true,
+      "secret": false,
+      "description": "Managed local output directory."
+    },
+    {
+      "key": "CAPSULE_CINEMA_LOCAL_CHANNELS_DIR",
+      "category": "runtime",
+      "openclaw": true,
+      "secret": false,
+      "description": "Optional Git-ignored local channel overlay directory."
+    },
+    {
+      "key": "CAPSULE_CINEMA_DEFAULT_IMAGE_ENGINE",
+      "category": "runtime",
+      "openclaw": true,
+      "secret": false,
+      "description": "Optional runtime image engine override; defaults to the official public image engine."
+    },
+    {
+      "key": "CREW_API_KEY",
+      "category": "planning_runtime",
+      "openclaw": true,
+      "secret": true,
+      "description": "Planning runtime credential."
+    },
+    {
+      "key": "CREW_BASE_URL",
+      "category": "planning_runtime",
+      "openclaw": true,
+      "secret": false,
+      "description": "Planning runtime endpoint."
+    },
+    {
+      "key": "CREW_MODEL_NAME",
+      "category": "planning_runtime",
+      "openclaw": true,
+      "secret": false,
+      "description": "Planning runtime model."
+    },
+    {
+      "key": "ARK_API_KEY",
+      "category": "volcengine_official",
+      "openclaw": true,
+      "secret": true,
+      "description": "Official Volcengine Ark API key."
+    },
+    {
+      "key": "ARK_BASE_URL",
+      "category": "volcengine_official",
+      "openclaw": true,
+      "secret": false,
+      "description": "Optional official Ark base URL."
+    },
+    {
+      "key": "ARK_SEEDREAM_MODEL",
+      "category": "volcengine_official",
+      "openclaw": true,
+      "secret": false,
+      "description": "Optional image model override; defaults to doubao-seedream-5-0-pro-260628."
+    },
+    {
+      "key": "ARK_SEEDANCE_MODEL",
+      "category": "volcengine_official",
+      "openclaw": true,
+      "secret": false,
+      "description": "Optional video model override; defaults to doubao-seedance-2-0-260128."
+    },
+    {
+      "key": "ARK_SEEDANCE20_MODEL",
+      "category": "volcengine_official",
+      "openclaw": true,
+      "secret": false,
+      "description": "Legacy alias for ARK_SEEDANCE_MODEL."
+    },
+    {
+      "key": "ARK_SEEDANCE25_MODEL",
+      "category": "volcengine_official",
+      "openclaw": true,
+      "secret": false,
+      "description": "Optional Seedance 2.5 model override; defaults to doubao-seedance-2-5-260628."
+    },
+    {
+      "key": "CAPSULE_MEDIA_UPLOADER",
+      "category": "volcengine_official",
+      "openclaw": true,
+      "secret": false,
+      "description": "Uploader for local reference videos (Ark video_url takes no base64); 'tos' or empty. Defaults to tos when TOS_BUCKET is set."
+    },
+    {
+      "key": "TOS_ACCESS_KEY",
+      "category": "volcengine_official",
+      "openclaw": true,
+      "secret": true,
+      "description": "Volcengine TOS access key for uploading reference videos."
+    },
+    {
+      "key": "TOS_SECRET_KEY",
+      "category": "volcengine_official",
+      "openclaw": true,
+      "secret": true,
+      "description": "Volcengine TOS secret key for uploading reference videos."
+    },
+    {
+      "key": "TOS_BUCKET",
+      "category": "volcengine_official",
+      "openclaw": true,
+      "secret": false,
+      "description": "Volcengine TOS bucket for reference videos."
+    },
+    {
+      "key": "TOS_REGION",
+      "category": "volcengine_official",
+      "openclaw": true,
+      "secret": false,
+      "description": "Optional TOS region; defaults to cn-beijing."
+    },
+    {
+      "key": "TOS_ENDPOINT",
+      "category": "volcengine_official",
+      "openclaw": true,
+      "secret": false,
+      "description": "Optional TOS endpoint; defaults to tos-<region>.volces.com."
+    },
+    {
+      "key": "TOS_KEY_PREFIX",
+      "category": "volcengine_official",
+      "openclaw": true,
+      "secret": false,
+      "description": "Optional object key prefix; defaults to capsule-cinema/refs/."
+    },
+    {
+      "key": "TOS_URL_EXPIRES",
+      "category": "volcengine_official",
+      "openclaw": true,
+      "secret": false,
+      "description": "Optional presigned URL lifetime in seconds; defaults to 86400."
+    },
+    {
+      "key": "BACH_API_KEY",
+      "category": "bach_official",
+      "openclaw": true,
+      "secret": true,
+      "description": "Official Bach API key (starts with sk-bach-)."
+    },
+    {
+      "key": "BACH_BASE_URL",
+      "category": "bach_official",
+      "openclaw": true,
+      "secret": false,
+      "description": "Optional Bach API base URL; defaults to https://api-gen-na.bach.art/api/vdr."
+    },
+    {
+      "key": "BACH_VIDEO_MODEL",
+      "category": "bach_official",
+      "openclaw": true,
+      "secret": false,
+      "description": "Optional Bach model override: Bach-1.0-Pro (default), Bach-1.0-Pro-Ads, or Bach-1.0-Pro-Film."
+    },
+    {
+      "key": "BACH_TIMEOUT_SECONDS",
+      "category": "bach_official",
+      "openclaw": true,
+      "secret": false,
+      "description": "Optional Bach request and download timeout."
+    },
+    {
+      "key": "MINIMAX_API_KEY",
+      "category": "minimax_official",
+      "openclaw": true,
+      "secret": true,
+      "description": "Official MiniMax API key."
+    },
+    {
+      "key": "MINIMAX_GROUP_ID",
+      "category": "minimax_official",
+      "openclaw": true,
+      "secret": false,
+      "description": "Official MiniMax group ID when required."
+    },
+    {
+      "key": "MINIMAX_VIDEO_BASE_URL",
+      "category": "minimax_official",
+      "openclaw": true,
+      "secret": false,
+      "description": "Optional MiniMax video V2 API base URL; defaults to https://api.minimaxi.com."
+    },
+    {
+      "key": "MINIMAX_VIDEO_MODEL",
+      "category": "minimax_official",
+      "openclaw": true,
+      "secret": false,
+      "description": "Optional MiniMax video model override; H3 V2 currently requires MiniMax-H3."
+    },
+    {
+      "key": "MINIMAX_VIDEO_TIMEOUT_SECONDS",
+      "category": "minimax_official",
+      "openclaw": true,
+      "secret": false,
+      "description": "Optional MiniMax video request and download timeout."
+    },
+    {
+      "key": "DOUBAO_TTS_API_KEY",
+      "category": "doubao_official",
+      "openclaw": true,
+      "secret": true,
+      "description": "Official Doubao Speech API key for TTS 2.0."
+    },
+    {
+      "key": "DOUBAO_TTS_RESOURCE_ID",
+      "category": "doubao_official",
+      "openclaw": true,
+      "secret": false,
+      "description": "Doubao Speech resource ID; defaults to seed-tts-2.0."
+    },
+    {
+      "key": "DOUBAO_TTS_MODEL",
+      "category": "doubao_official",
+      "openclaw": true,
+      "secret": false,
+      "description": "Doubao Speech model; defaults to seed-tts-2.0-standard."
+    },
+    {
+      "key": "DOUBAO_TTS_SPEAKER",
+      "category": "doubao_official",
+      "openclaw": true,
+      "secret": false,
+      "description": "Default Doubao Speech 2.0 speaker ID."
+    },
+    {
+      "key": "DOUBAO_TTS_WS_URL",
+      "category": "doubao_official",
+      "openclaw": true,
+      "secret": false,
+      "description": "Optional Doubao Speech WebSocket endpoint override."
+    },
+    {
+      "key": "RUNNINGHUB_API_KEY",
+      "category": "runninghub_example",
+      "openclaw": true,
+      "secret": true,
+      "description": "RunningHub API key for public workflow examples."
+    },
+    {
+      "key": "RUNNINGHUB_BASE_URL",
+      "category": "runninghub_example",
+      "openclaw": true,
+      "secret": false,
+      "description": "Optional RunningHub API base URL; defaults to https://www.runninghub.cn."
+    },
+    {
+      "key": "RUNNINGHUB_TIMEOUT_SECONDS",
+      "category": "runninghub_example",
+      "openclaw": true,
+      "secret": false,
+      "description": "Optional RunningHub request timeout in seconds."
+    },
+    {
+      "key": "WANANIMATE2_API_KEY",
+      "category": "runninghub_example",
+      "openclaw": true,
+      "secret": true,
+      "description": "Optional workflow-specific key."
+    },
+    {
+      "key": "WANANIMATE2_WEBAPP_ID",
+      "category": "runninghub_example",
+      "openclaw": true,
+      "secret": false,
+      "description": "Optional public workflow app ID override."
+    },
+    {
+      "key": "WAN22_API_KEY",
+      "category": "runninghub_example",
+      "openclaw": true,
+      "secret": true,
+      "description": "Optional workflow-specific key."
+    },
+    {
+      "key": "WAN22_WEBAPP_ID",
+      "category": "runninghub_example",
+      "openclaw": true,
+      "secret": false,
+      "description": "Optional public workflow app ID override."
+    },
+    {
+      "key": "CREW_PROTOCOL",
+      "category": "planning_runtime",
+      "openclaw": true,
+      "secret": false,
+      "description": "Planning protocol: openai, openai-responses, anthropic, gemini, azure, ollama."
+    },
+    {
+      "key": "CREW_API_VERSION",
+      "category": "planning_runtime",
+      "openclaw": true,
+      "secret": false,
+      "description": "Azure OpenAI api-version for planning."
+    },
+    {
+      "key": "CAPSULE_CINEMA_DEFAULT_VIDEO_ENGINE",
+      "category": "runtime",
+      "openclaw": true,
+      "secret": false,
+      "description": "Optional default video engine override."
+    },
+    {
+      "key": "OPENAI_IMAGE_API_KEY",
+      "category": "image_openai",
+      "openclaw": true,
+      "secret": true,
+      "description": "OpenAI-compatible Images API key."
+    },
+    {
+      "key": "OPENAI_IMAGE_BASE_URL",
+      "category": "image_openai",
+      "openclaw": true,
+      "secret": false,
+      "description": "OpenAI-compatible Images API base URL."
+    },
+    {
+      "key": "OPENAI_IMAGE_MODEL",
+      "category": "image_openai",
+      "openclaw": true,
+      "secret": false,
+      "description": "OpenAI-compatible Images model."
+    },
+    {
+      "key": "GEMINI_IMAGE_API_KEY",
+      "category": "image_gemini",
+      "openclaw": true,
+      "secret": true,
+      "description": "Google Gemini image API key."
+    },
+    {
+      "key": "GEMINI_IMAGE_BASE_URL",
+      "category": "image_gemini",
+      "openclaw": true,
+      "secret": false,
+      "description": "Google Gemini image API base URL."
+    },
+    {
+      "key": "GEMINI_IMAGE_MODEL",
+      "category": "image_gemini",
+      "openclaw": true,
+      "secret": false,
+      "description": "Google Gemini image model."
+    },
+    {
+      "key": "DASHSCOPE_API_KEY",
+      "category": "image_audio_video_dashscope",
+      "openclaw": true,
+      "secret": true,
+      "description": "Alibaba DashScope API key for Qwen-Image and Wan."
+    },
+    {
+      "key": "DASHSCOPE_IMAGE_BASE_URL",
+      "category": "image_dashscope",
+      "openclaw": true,
+      "secret": false,
+      "description": "Alibaba DashScope image API base URL."
+    },
+    {
+      "key": "DASHSCOPE_IMAGE_MODEL",
+      "category": "image_dashscope",
+      "openclaw": true,
+      "secret": false,
+      "description": "Alibaba DashScope image model."
+    },
+    {
+      "key": "STABILITY_API_KEY",
+      "category": "image_stability",
+      "openclaw": true,
+      "secret": true,
+      "description": "Stability AI API key."
+    },
+    {
+      "key": "STABILITY_BASE_URL",
+      "category": "image_stability",
+      "openclaw": true,
+      "secret": false,
+      "description": "Stability AI API base URL."
+    },
+    {
+      "key": "STABILITY_IMAGE_MODEL",
+      "category": "image_stability",
+      "openclaw": true,
+      "secret": false,
+      "description": "Stability AI image model."
+    },
+    {
+      "key": "FAL_API_KEY",
+      "category": "media_fal",
+      "openclaw": true,
+      "secret": true,
+      "description": "fal.ai API key."
+    },
+    {
+      "key": "FAL_IMAGE_MODEL",
+      "category": "image_fal",
+      "openclaw": true,
+      "secret": false,
+      "description": "fal.ai image model endpoint."
+    },
+    {
+      "key": "REPLICATE_API_TOKEN",
+      "category": "media_replicate",
+      "openclaw": true,
+      "secret": true,
+      "description": "Replicate API token."
+    },
+    {
+      "key": "REPLICATE_IMAGE_MODEL",
+      "category": "image_replicate",
+      "openclaw": true,
+      "secret": false,
+      "description": "Replicate image model."
+    },
+    {
+      "key": "REPLICATE_IMAGE_VERSION",
+      "category": "image_replicate",
+      "openclaw": true,
+      "secret": false,
+      "description": "Replicate image model version."
+    },
+    {
+      "key": "OPENAI_VIDEO_API_KEY",
+      "category": "video_openai",
+      "openclaw": true,
+      "secret": true,
+      "description": "OpenAI Sora API key."
+    },
+    {
+      "key": "OPENAI_VIDEO_BASE_URL",
+      "category": "video_openai",
+      "openclaw": true,
+      "secret": false,
+      "description": "OpenAI video API base URL."
+    },
+    {
+      "key": "OPENAI_VIDEO_MODEL",
+      "category": "video_openai",
+      "openclaw": true,
+      "secret": false,
+      "description": "OpenAI video model."
+    },
+    {
+      "key": "GEMINI_VIDEO_API_KEY",
+      "category": "video_gemini",
+      "openclaw": true,
+      "secret": true,
+      "description": "Google Gemini Veo API key."
+    },
+    {
+      "key": "GEMINI_VIDEO_BASE_URL",
+      "category": "video_gemini",
+      "openclaw": true,
+      "secret": false,
+      "description": "Google Gemini video API base URL."
+    },
+    {
+      "key": "GEMINI_VIDEO_MODEL",
+      "category": "video_gemini",
+      "openclaw": true,
+      "secret": false,
+      "description": "Google Gemini Veo model."
+    },
+    {
+      "key": "KLING_ACCESS_KEY",
+      "category": "video_kling",
+      "openclaw": true,
+      "secret": true,
+      "description": "Kling access key."
+    },
+    {
+      "key": "KLING_SECRET_KEY",
+      "category": "video_kling",
+      "openclaw": true,
+      "secret": true,
+      "description": "Kling secret key."
+    },
+    {
+      "key": "KLING_BASE_URL",
+      "category": "video_kling",
+      "openclaw": true,
+      "secret": false,
+      "description": "Kling API base URL."
+    },
+    {
+      "key": "KLING_VIDEO_MODEL",
+      "category": "video_kling",
+      "openclaw": true,
+      "secret": false,
+      "description": "Kling model."
+    },
+    {
+      "key": "RUNWAY_API_KEY",
+      "category": "video_runway",
+      "openclaw": true,
+      "secret": true,
+      "description": "Runway API key."
+    },
+    {
+      "key": "RUNWAY_BASE_URL",
+      "category": "video_runway",
+      "openclaw": true,
+      "secret": false,
+      "description": "Runway API base URL."
+    },
+    {
+      "key": "RUNWAY_VIDEO_MODEL",
+      "category": "video_runway",
+      "openclaw": true,
+      "secret": false,
+      "description": "Runway video model."
+    },
+    {
+      "key": "RUNWAY_API_VERSION",
+      "category": "video_runway",
+      "openclaw": true,
+      "secret": false,
+      "description": "Runway API version header."
+    },
+    {
+      "key": "LUMA_API_KEY",
+      "category": "video_luma",
+      "openclaw": true,
+      "secret": true,
+      "description": "Luma API key."
+    },
+    {
+      "key": "LUMA_BASE_URL",
+      "category": "video_luma",
+      "openclaw": true,
+      "secret": false,
+      "description": "Luma API base URL."
+    },
+    {
+      "key": "LUMA_VIDEO_MODEL",
+      "category": "video_luma",
+      "openclaw": true,
+      "secret": false,
+      "description": "Luma video model."
+    },
+    {
+      "key": "VIDU_API_KEY",
+      "category": "video_vidu",
+      "openclaw": true,
+      "secret": true,
+      "description": "Vidu API key."
+    },
+    {
+      "key": "VIDU_BASE_URL",
+      "category": "video_vidu",
+      "openclaw": true,
+      "secret": false,
+      "description": "Vidu API base URL."
+    },
+    {
+      "key": "VIDU_VIDEO_MODEL",
+      "category": "video_vidu",
+      "openclaw": true,
+      "secret": false,
+      "description": "Vidu video model."
+    },
+    {
+      "key": "DASHSCOPE_VIDEO_BASE_URL",
+      "category": "video_dashscope",
+      "openclaw": true,
+      "secret": false,
+      "description": "Alibaba DashScope video API base URL."
+    },
+    {
+      "key": "DASHSCOPE_VIDEO_MODEL",
+      "category": "video_dashscope",
+      "openclaw": true,
+      "secret": false,
+      "description": "Alibaba DashScope video model."
+    },
+    {
+      "key": "FAL_VIDEO_MODEL",
+      "category": "video_fal",
+      "openclaw": true,
+      "secret": false,
+      "description": "fal.ai video model endpoint."
+    },
+    {
+      "key": "REPLICATE_VIDEO_MODEL",
+      "category": "video_replicate",
+      "openclaw": true,
+      "secret": false,
+      "description": "Replicate video model."
+    },
+    {
+      "key": "REPLICATE_VIDEO_VERSION",
+      "category": "video_replicate",
+      "openclaw": true,
+      "secret": false,
+      "description": "Replicate video model version."
+    },
+    {
+      "key": "TTS_PROVIDER",
+      "category": "voice",
+      "openclaw": true,
+      "secret": false,
+      "description": "Default TTS provider."
+    },
+    {
+      "key": "MINIMAX_BASE_URL",
+      "category": "voice_minimax",
+      "openclaw": true,
+      "secret": false,
+      "description": "MiniMax speech gateway base URL."
+    },
+    {
+      "key": "OPENAI_TTS_API_KEY",
+      "category": "voice_openai",
+      "openclaw": true,
+      "secret": true,
+      "description": "OpenAI-compatible TTS API key."
+    },
+    {
+      "key": "OPENAI_TTS_BASE_URL",
+      "category": "voice_openai",
+      "openclaw": true,
+      "secret": false,
+      "description": "OpenAI-compatible TTS base URL."
+    },
+    {
+      "key": "OPENAI_TTS_MODEL",
+      "category": "voice_openai",
+      "openclaw": true,
+      "secret": false,
+      "description": "OpenAI-compatible TTS model."
+    },
+    {
+      "key": "OPENAI_TTS_VOICE",
+      "category": "voice_openai",
+      "openclaw": true,
+      "secret": false,
+      "description": "OpenAI-compatible TTS voice."
+    },
+    {
+      "key": "ELEVENLABS_API_KEY",
+      "category": "voice_elevenlabs",
+      "openclaw": true,
+      "secret": true,
+      "description": "ElevenLabs API key."
+    },
+    {
+      "key": "ELEVENLABS_BASE_URL",
+      "category": "voice_elevenlabs",
+      "openclaw": true,
+      "secret": false,
+      "description": "ElevenLabs API base URL."
+    },
+    {
+      "key": "ELEVENLABS_MODEL",
+      "category": "voice_elevenlabs",
+      "openclaw": true,
+      "secret": false,
+      "description": "ElevenLabs model."
+    },
+    {
+      "key": "ELEVENLABS_VOICE_ID",
+      "category": "voice_elevenlabs",
+      "openclaw": true,
+      "secret": false,
+      "description": "ElevenLabs voice ID."
+    },
+    {
+      "key": "AZURE_TTS_API_KEY",
+      "category": "voice_azure",
+      "openclaw": true,
+      "secret": true,
+      "description": "Azure Speech API key."
+    },
+    {
+      "key": "AZURE_TTS_REGION",
+      "category": "voice_azure",
+      "openclaw": true,
+      "secret": false,
+      "description": "Azure Speech region."
+    },
+    {
+      "key": "AZURE_TTS_VOICE",
+      "category": "voice_azure",
+      "openclaw": true,
+      "secret": false,
+      "description": "Azure Speech voice."
+    },
+    {
+      "key": "AZURE_TTS_BASE_URL",
+      "category": "voice_azure",
+      "openclaw": true,
+      "secret": false,
+      "description": "Azure Speech endpoint override."
+    },
+    {
+      "key": "GOOGLE_TTS_API_KEY",
+      "category": "voice_google",
+      "openclaw": true,
+      "secret": true,
+      "description": "Google Cloud TTS API key."
+    },
+    {
+      "key": "GOOGLE_TTS_BASE_URL",
+      "category": "voice_google",
+      "openclaw": true,
+      "secret": false,
+      "description": "Google Cloud TTS base URL."
+    },
+    {
+      "key": "GOOGLE_TTS_VOICE",
+      "category": "voice_google",
+      "openclaw": true,
+      "secret": false,
+      "description": "Google Cloud TTS voice."
+    },
+    {
+      "key": "GOOGLE_TTS_LANGUAGE_CODE",
+      "category": "voice_google",
+      "openclaw": true,
+      "secret": false,
+      "description": "Google Cloud TTS language code."
+    },
+    {
+      "key": "EDGE_TTS_VOICE",
+      "category": "voice_edge",
+      "openclaw": true,
+      "secret": false,
+      "description": "Edge TTS voice."
+    },
+    {
+      "key": "S3_ACCESS_KEY_ID",
+      "category": "upload_s3",
+      "openclaw": true,
+      "secret": true,
+      "description": "S3-compatible access key id."
+    },
+    {
+      "key": "S3_SECRET_ACCESS_KEY",
+      "category": "upload_s3",
+      "openclaw": true,
+      "secret": true,
+      "description": "S3-compatible secret access key."
+    },
+    {
+      "key": "S3_BUCKET",
+      "category": "upload_s3",
+      "openclaw": true,
+      "secret": false,
+      "description": "S3-compatible bucket."
+    },
+    {
+      "key": "S3_REGION",
+      "category": "upload_s3",
+      "openclaw": true,
+      "secret": false,
+      "description": "S3-compatible region."
+    },
+    {
+      "key": "S3_ENDPOINT",
+      "category": "upload_s3",
+      "openclaw": true,
+      "secret": false,
+      "description": "S3-compatible endpoint."
+    },
+    {
+      "key": "S3_KEY_PREFIX",
+      "category": "upload_s3",
+      "openclaw": true,
+      "secret": false,
+      "description": "S3-compatible object prefix."
+    },
+    {
+      "key": "S3_URL_EXPIRES",
+      "category": "upload_s3",
+      "openclaw": true,
+      "secret": false,
+      "description": "S3-compatible presigned URL lifetime."
+    },
+    {
+      "key": "OSS_ACCESS_KEY_ID",
+      "category": "upload_oss",
+      "openclaw": true,
+      "secret": true,
+      "description": "Aliyun OSS access key id."
+    },
+    {
+      "key": "OSS_ACCESS_KEY_SECRET",
+      "category": "upload_oss",
+      "openclaw": true,
+      "secret": true,
+      "description": "Aliyun OSS access key secret."
+    },
+    {
+      "key": "OSS_BUCKET",
+      "category": "upload_oss",
+      "openclaw": true,
+      "secret": false,
+      "description": "Aliyun OSS bucket."
+    },
+    {
+      "key": "OSS_ENDPOINT",
+      "category": "upload_oss",
+      "openclaw": true,
+      "secret": false,
+      "description": "Aliyun OSS endpoint."
+    },
+    {
+      "key": "OSS_KEY_PREFIX",
+      "category": "upload_oss",
+      "openclaw": true,
+      "secret": false,
+      "description": "Aliyun OSS object prefix."
+    },
+    {
+      "key": "OSS_URL_EXPIRES",
+      "category": "upload_oss",
+      "openclaw": true,
+      "secret": false,
+      "description": "Aliyun OSS signed URL lifetime."
+    },
+    {
+      "key": "GCS_CREDENTIALS_PATH",
+      "category": "upload_gcs",
+      "openclaw": true,
+      "secret": false,
+      "description": "Google Cloud service account JSON path."
+    },
+    {
+      "key": "GCS_BUCKET",
+      "category": "upload_gcs",
+      "openclaw": true,
+      "secret": false,
+      "description": "Google Cloud Storage bucket."
+    },
+    {
+      "key": "GCS_PROJECT_ID",
+      "category": "upload_gcs",
+      "openclaw": true,
+      "secret": false,
+      "description": "Google Cloud project id."
+    },
+    {
+      "key": "GCS_KEY_PREFIX",
+      "category": "upload_gcs",
+      "openclaw": true,
+      "secret": false,
+      "description": "Google Cloud Storage object prefix."
+    },
+    {
+      "key": "GCS_URL_EXPIRES",
+      "category": "upload_gcs",
+      "openclaw": true,
+      "secret": false,
+      "description": "Google Cloud signed URL lifetime."
+    },
+    {
+      "key": "VIDEO_DEFAULT_FONT_PATH",
+      "category": "runtime",
+      "openclaw": true,
+      "secret": false,
+      "description": "Default font path for subtitles and overlays."
+    },
+    {
+      "key": "VIDEO_FONT_REGULAR_PATH",
+      "category": "runtime",
+      "openclaw": true,
+      "secret": false,
+      "description": "Regular font path."
+    },
+    {
+      "key": "VIDEO_FONT_BOLD_PATH",
+      "category": "runtime",
+      "openclaw": true,
+      "secret": false,
+      "description": "Bold font path."
+    },
+    {
+      "key": "UV_INDEX_URL",
+      "category": "runtime_install",
+      "openclaw": true,
+      "secret": false,
+      "description": "Python package index URL for uv."
+    },
+    {
+      "key": "PIP_INDEX_URL",
+      "category": "runtime_install",
+      "openclaw": true,
+      "secret": false,
+      "description": "Python package index URL for pip."
+    },
+    {
+      "key": "KLING_API_KEY",
+      "category": "video_kling",
+      "openclaw": true,
+      "secret": true,
+      "description": "Kling new-standard API key (Bearer). Preferred over legacy AccessKey/SecretKey."
+    },
+    {
+      "key": "JIMENG_CANVAS_BIN",
+      "category": "jimeng_canvas",
+      "openclaw": true,
+      "secret": false,
+      "description": "Optional dreamina-canvas CLI path; empty searches PATH and ~/.local/bin."
+    },
+    {
+      "key": "JIMENG_CANVAS_PROJECT_ID",
+      "category": "jimeng_canvas",
+      "openclaw": true,
+      "secret": false,
+      "description": "Optional existing Jimeng canvas projectId; empty uses the plugin-dedicated canvas."
+    },
+    {
+      "key": "JIMENG_CANVAS_IMAGE_MODEL",
+      "category": "jimeng_canvas",
+      "openclaw": true,
+      "secret": false,
+      "description": "Jimeng canvas image model (default seedream_5.5)."
+    },
+    {
+      "key": "JIMENG_CANVAS_IMAGE_RESOLUTION",
+      "category": "jimeng_canvas",
+      "openclaw": true,
+      "secret": false,
+      "description": "Jimeng canvas image resolution (default 2K)."
+    },
+    {
+      "key": "JIMENG_CANVAS_VIDEO_RESOLUTION",
+      "category": "jimeng_canvas",
+      "openclaw": true,
+      "secret": false,
+      "description": "Jimeng canvas video resolution (default 720p)."
+    },
+    {
+      "key": "JIMENG_CANVAS_CREDIT_CEILING",
+      "category": "jimeng_canvas",
+      "openclaw": true,
+      "secret": false,
+      "description": "Per-generation credit ceiling for Jimeng canvas; required before a paid submission."
+    },
+    {
+      "key": "JIMENG_CANVAS_TIMEOUT_SECONDS",
+      "category": "jimeng_canvas",
+      "openclaw": true,
+      "secret": false,
+      "description": "Maximum seconds to wait for one Jimeng canvas generation."
+    },
+    {
+      "key": "JIMENG_CANVAS_POLL_INTERVAL_SECONDS",
+      "category": "jimeng_canvas",
+      "openclaw": true,
+      "secret": false,
+      "description": "Polling interval in seconds for Jimeng canvas operations."
+    },
+    {
+      "key": "JIMENG_CANVAS_SEEDANCE20_MODEL",
+      "category": "jimeng_canvas",
+      "openclaw": true,
+      "secret": false,
+      "description": "Optional override for the canonical Seedance 2.0 model value returned by the CLI."
+    },
+    {
+      "key": "JIMENG_CANVAS_SEEDANCE25_MODEL",
+      "category": "jimeng_canvas",
+      "openclaw": true,
+      "secret": false,
+      "description": "Optional override for the canonical Seedance 2.5 model value returned by the CLI."
+    }
+  ]
+}

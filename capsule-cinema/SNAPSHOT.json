@@ -1,0 +1,8 @@
+{
+  "repo": "https://github.com/JuneYaooo/capsule-cinema",
+  "commit": "a828355027c4",
+  "version": "2.0.0",
+  "license": "Apache-2.0",
+  "vendoredAt": "2026-12-21",
+  "note": "Vendored snapshot used by the dsh-rea-video plugin. Runtime data (.env, output, packages, local-channels, user capsules) is created under $DSH_HOME/rea-video/capsule-cinema."
+}
