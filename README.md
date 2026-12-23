@@ -36,7 +36,7 @@
 
 | 需要准备 | 说明 |
 | --- | --- |
-| DeepSeek Harness | 支持插件（bundle）的版本 |
+| DeepSeek Harness | 当前按 DSH 0.3.0-rc.4 适配；需要支持插件（bundle）的版本 |
 | FFmpeg / ffprobe | 视频拆解、音频分离、拼接和渲染都需要 |
 | Python | rea-video CLI 使用 Python 3.10–3.14；Capsule Cinema 需要 Python 3.12+。两者可分别使用不同解释器 |
 | 浏览器（可选） | 使用 `repo_signal_grid` 等网页截图类配方时需要 Chrome / Chromium 或 Playwright |
@@ -44,9 +44,29 @@
 
 ### 1. 安装并启用插件
 
-在 DSH 打开 **插件（Plugins）** → **添加插件（Add plugin）**，填入本项目目录的绝对路径，然后启用 `rea-video` 这一项。也可以由 agent 使用 `plugin_manager` 的 `install_bundle` 安装。
+从 GitHub 直接安装（把 `web` 换成实际使用的 profile 名，例如 `desktop`）：
+
+```bash
+dsh plugin --profile web add github:YunChord/dsh-rea-video
+```
+
+npm 包发布后，也可以按包名安装：
+
+```bash
+dsh plugin --profile web add dsh-rea-video
+```
+
+也可以由 agent 使用 `plugin_manager` 的 `install_bundle` 安装；在 DSH 的 **插件（Plugins）** 页面添加插件时，填入本项目目录的绝对路径。
 
 启用后，左侧栏会出现唯一的 **rea-video** 图标，会话里会注册 `rea-video` 和 `capsule-cinema` 两个 skill。插件激活本身不会安装 Python 依赖，也不会调用付费接口。
+
+如果已经启用实验性的「自定义插件索引」组合包，还可以在 **插件 → 发现（Discover）→ 添加索引源** 中填入本项目索引：
+
+```text
+https://raw.githubusercontent.com/YunChord/dsh-rea-video/main/docs/market/index.json
+```
+
+然后在插件卡片上点「安装」。索引说明见 [docs/market/README.md](docs/market/README.md)。
 
 ### 2. 安装 rea-video CLI
 
@@ -280,10 +300,26 @@ Both `rea-video` and `capsule-cinema` skills are registered for sessions, so the
 
 **Quick start**
 
-1. In DSH, open **Plugins → Add plugin**, enter the absolute path of this directory, and enable `rea-video`.
-2. Click **Install CLI** in the Breakdown panel, or run `bash "$DSH_REA_VIDEO_HOME/scripts/install_cli.sh"` (add `--asr` for local speech recognition).
-3. Switch to **Remake → Channels & runtime** and click **Install / repair dependencies** for Capsule Cinema (Python 3.12+, FFmpeg).
-4. Upload a video under **Breakdown**, or choose a finished breakdown under **Remake → Remake reference**.
+Install from GitHub (use the profile you actually run, e.g. `desktop`):
+
+```sh
+dsh plugin --profile web add github:YunChord/dsh-rea-video
+```
+
+After the npm release:
+
+```sh
+dsh plugin --profile web add dsh-rea-video
+```
+
+You can also add this index in **Plugins → Discover → Add index source**:
+`https://raw.githubusercontent.com/YunChord/dsh-rea-video/main/docs/market/index.json`
+
+Then:
+
+1. Click **Install CLI** in the Breakdown panel, or run `bash "$DSH_REA_VIDEO_HOME/scripts/install_cli.sh"` (add `--asr` for local speech recognition).
+2. Switch to **Remake → Channels & runtime** and click **Install / repair dependencies** for Capsule Cinema (Python 3.12+, FFmpeg).
+3. Upload a video under **Breakdown**, or choose a finished breakdown under **Remake → Remake reference**.
 
 **Key facts**
 
