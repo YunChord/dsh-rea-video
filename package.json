@@ -1,6 +1,6 @@
 {
   "name": "dsh-rea-video",
-  "version": "0.3.0",
+  "version": "0.3.0-rc.4",
   "type": "module",
   "description": "Visual DeepSeek Harness plugin that breaks reference videos down shot by shot and produces AI short videos with Capsule Cinema. 面向 DeepSeek Harness 的可视化视频工坊：逐镜头拆解参考视频，并用 Capsule Cinema 配方完成 AI 短视频复刻、生成、返工与验收。",
   "license": "Apache-2.0",

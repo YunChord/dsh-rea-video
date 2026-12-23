@@ -272,7 +272,7 @@ icon.svg                 插件图标
 
 | 组件 | 版本 | 来源 |
 | --- | --- | --- |
-| dsh-rea-video | 0.3.0 | 本仓库 |
+| dsh-rea-video | 0.3.0-rc.4 | 本仓库 |
 | rea-video | 0.1.0 | [JuneYaooo/rea-video](https://github.com/JuneYaooo/rea-video)，提交 `f306951` |
 | Capsule Cinema | 2.0.0 | [JuneYaooo/capsule-cinema](https://github.com/JuneYaooo/capsule-cinema)，提交 `a828355027c4`，含 18 个内置配方 |
 
@@ -325,7 +325,7 @@ Then:
 
 **Key facts**
 
-- Plugin version 0.3.0; upstream snapshots: rea-video 0.1.0 (`f306951`) and Capsule Cinema 2.0.0 (`a828355027c4`).
+- Plugin version 0.3.0-rc.4; upstream snapshots: rea-video 0.1.0 (`f306951`) and Capsule Cinema 2.0.0 (`a828355027c4`).
 - Managed data lives under `$DSH_HOME/rea-video/`; the default `$DSH_HOME` is `~/.dsh`.
 - Channel keys are stored with mode 600 and are never echoed. Environment variables take precedence over saved files.
 - Briefs, prepare steps and dry-runs do not call paid video generation; paid generation asks for confirmation first.
