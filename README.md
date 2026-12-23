@@ -45,6 +45,8 @@
 | 浏览器（可选） | 使用 `repo_signal_grid` 等网页截图类配方时需要 Chrome / Chromium 或 Playwright |
 | 模型与渠道（可选） | VLM、图片 / 视频 / 配音渠道均按需配置，不配也能先做本地流程或只出分镜 |
 
+需要更完整的步骤、首次运行和排错说明，请看 [安装与首次运行](docs/install.md)。
+
 ### 1. 安装并启用插件
 
 从 npm 安装（把 `web` 换成实际使用的 profile 名，例如 `desktop`）：
