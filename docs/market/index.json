@@ -32,7 +32,7 @@
           "source": {
             "type": "git",
             "url": "https://github.com/YunChord/dsh-rea-video",
-            "commit": "c3ee03d6a0d8ffea88de3301e86a2bdfd637f816"
+            "commit": "55d2db689b6c31961cad1a5a838c6b3a18d7cbce"
           },
           "engines": {
             "dsh": "^0.3.0-rc.4"
