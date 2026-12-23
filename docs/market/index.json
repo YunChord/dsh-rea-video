@@ -1,0 +1,44 @@
+{
+  "format": 1,
+  "title": {
+    "zh": "YunChord DSH 插件",
+    "en": "YunChord DSH plugins"
+  },
+  "description": {
+    "zh": "YunChord 的 DeepSeek Harness 插件索引。",
+    "en": "DeepSeek Harness plugin index by YunChord."
+  },
+  "plugins": [
+    {
+      "name": "dsh-rea-video",
+      "title": {
+        "zh": "rea-video 视频工坊",
+        "en": "rea-video studio"
+      },
+      "description": {
+        "zh": "DeepSeek Harness 可视化视频插件：逐镜头拆解参考视频，并用 Capsule Cinema 配方完成 AI 短视频复刻、生成、返工与验收。",
+        "en": "A visual DeepSeek Harness video plugin for shot-by-shot reference-video breakdowns and recipe-driven AI short-video remakes."
+      },
+      "icon": "icon.svg",
+      "author": "YunChord",
+      "homepage": "https://github.com/YunChord/dsh-rea-video#readme",
+      "repository": {
+        "url": "https://github.com/YunChord/dsh-rea-video"
+      },
+      "versions": [
+        {
+          "version": "0.3.0",
+          "publishTimestamp": 1798001355,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/YunChord/dsh-rea-video",
+            "commit": "c3ee03d6a0d8ffea88de3301e86a2bdfd637f816"
+          },
+          "engines": {
+            "dsh": "^0.3.0-rc.4"
+          }
+        }
+      ]
+    }
+  ]
+}

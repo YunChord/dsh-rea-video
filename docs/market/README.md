@@ -15,3 +15,5 @@ The index currently points to a pinned Git commit so it can be installed before 
 ```
 
 The plugin index is a third-party listing; it is not an official DeepSeek Harness store.
+
+`icon-180.png` is a raster icon for community directories that require a PNG tile (for example awesome-dsh-plugin); the DSH index itself uses `icon.svg`.
